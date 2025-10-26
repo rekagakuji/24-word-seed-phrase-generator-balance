@@ -13,3 +13,4 @@ import hmac
 import unicodedata
 from typing import Dict, List, Sequence
 
+ENTROPY_BITS = {12: 128, 15: 160, 18: 192, 21: 224, 24: 256}
