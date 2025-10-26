@@ -1,0 +1,15 @@
+"""Core BIP39 logic: wordlist handling, mnemonic encoding and address derivation.
+
+The module is deliberately dependency free. Address derivation uses a compact
+Keccak-f[1600] sponge so that Ethereum style addresses can be produced without
+third party libraries, while Bitcoin style addresses use a double SHA-256
+checksum over a Base58 payload.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import hmac
+import unicodedata
+from typing import Dict, List, Sequence
+
