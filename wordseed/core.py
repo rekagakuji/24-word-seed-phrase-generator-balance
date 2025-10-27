@@ -16,3 +16,4 @@ from typing import Dict, List, Sequence
 ENTROPY_BITS = {12: 128, 15: 160, 18: 192, 21: 224, 24: 256}
 WORD_COUNTS = tuple(sorted(ENTROPY_BITS))
 
+_B58_ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
