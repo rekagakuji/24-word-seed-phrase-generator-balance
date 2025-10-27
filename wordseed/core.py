@@ -43,3 +43,13 @@ def _keccak_round_constants() -> List[int]:
     return constants
 
 
+def _keccak_rotation_offsets() -> List[int]:
+    """Generate the Keccak rho rotation offsets indexed by lane position."""
+    offsets = [0] * 25
+    x, y = 1, 0
+    for step in range(24):
+        offsets[x + 5 * y] = ((step + 1) * (step + 2) // 2) % 64
+        x, y = y, (2 * x + 3 * y) % 5
+    return offsets
+
+
