@@ -26,3 +26,20 @@ def _rotl64(value: int, shift: int) -> int:
     return ((value << shift) | (value >> (64 - shift))) & _MASK64
 
 
+def _keccak_round_constants() -> List[int]:
+    """Generate the 24 Keccak round constants from the LFSR definition."""
+    constants: List[int] = []
+    lfsr = 1
+    for _ in range(24):
+        constant = 0
+        for j in range(7):
+            bit = lfsr & 1
+            lfsr = (lfsr << 1) & 0xFF
+            if lfsr & 0x100:
+                lfsr ^= 0x71
+            if bit:
+                constant |= 1 << ((1 << j) - 1)
+        constants.append(constant)
+    return constants
+
+
