@@ -18,3 +18,6 @@ WORD_COUNTS = tuple(sorted(ENTROPY_BITS))
 
 _B58_ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
 _BTC_VERSION = 0
+_MASK64 = (1 << 64) - 1
+
+
