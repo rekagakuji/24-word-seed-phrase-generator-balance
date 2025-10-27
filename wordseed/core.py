@@ -53,3 +53,4 @@ def _keccak_rotation_offsets() -> List[int]:
     return offsets
 
 
+_ROUND_CONSTANTS = _keccak_round_constants()
