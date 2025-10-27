@@ -21,3 +21,8 @@ _BTC_VERSION = 0
 _MASK64 = (1 << 64) - 1
 
 
+def _rotl64(value: int, shift: int) -> int:
+    shift %= 64
+    return ((value << shift) | (value >> (64 - shift))) & _MASK64
+
+
