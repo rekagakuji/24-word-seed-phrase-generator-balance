@@ -66,3 +66,15 @@ def _keccak_f1600(state: List[int]) -> List[int]:
         for x in range(5):
             for y in range(5):
                 lanes[x + 5 * y] ^= d[x]
+        rotated = [0] * 25
+        for x in range(5):
+            for y in range(5):
+                rotated[y + 5 * ((2 * x + 3 * y) % 5)] = _rotl64(lanes[x + 5 * y], _ROTATION_OFFSETS[x + 5 * y])
+        for y in range(5):
+            row = rotated[5 * y : 5 * y + 5]
+            for x in range(5):
+                lanes[5 * y + x] = row[x] ^ ((~row[(x + 1) % 5]) & row[(x + 2) % 5])
+        lanes[0] ^= constant
+    return lanes
+
+
