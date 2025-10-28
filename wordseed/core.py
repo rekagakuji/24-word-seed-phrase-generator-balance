@@ -78,3 +78,12 @@ def _keccak_f1600(state: List[int]) -> List[int]:
     return lanes
 
 
+def keccak256(data: bytes) -> bytes:
+    """Return the 32 byte Keccak-256 digest of ``data``."""
+    rate = 136
+    padded = bytearray(data)
+    padded.append(0x01)
+    while len(padded) % rate != 0:
+        padded.append(0x00)
+    padded[-1] ^= 0x80
+    state = [0] * 25
