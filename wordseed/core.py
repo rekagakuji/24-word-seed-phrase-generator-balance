@@ -57,3 +57,12 @@ _ROUND_CONSTANTS = _keccak_round_constants()
 _ROTATION_OFFSETS = _keccak_rotation_offsets()
 
 
+def _keccak_f1600(state: List[int]) -> List[int]:
+    """Apply the Keccak-f[1600] permutation in place and return the state."""
+    lanes = list(state)
+    for constant in _ROUND_CONSTANTS:
+        c = [lanes[x] ^ lanes[x + 5] ^ lanes[x + 10] ^ lanes[x + 15] ^ lanes[x + 20] for x in range(5)]
+        d = [c[(x - 1) % 5] ^ _rotl64(c[(x + 1) % 5], 1) for x in range(5)]
+        for x in range(5):
+            for y in range(5):
+                lanes[x + 5 * y] ^= d[x]
