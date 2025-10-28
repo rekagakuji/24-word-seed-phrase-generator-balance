@@ -87,3 +87,15 @@ def keccak256(data: bytes) -> bytes:
         padded.append(0x00)
     padded[-1] ^= 0x80
     state = [0] * 25
+    for offset in range(0, len(padded), rate):
+        block = padded[offset : offset + rate]
+        for i in range(rate // 8):
+            lane = int.from_bytes(block[i * 8 : i * 8 + 8], "little")
+            state[i] ^= lane
+        state = _keccak_f1600(state)
+    digest = bytearray()
+    for i in range(4):
+        digest.extend(state[i].to_bytes(8, "little"))
+    return bytes(digest[:32])
+
+
