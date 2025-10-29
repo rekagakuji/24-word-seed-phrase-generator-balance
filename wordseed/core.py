@@ -110,3 +110,7 @@ def load_wordlist(path: str) -> List[str]:
     return words
 
 
+class MnemonicError(ValueError):
+    """Raised when a mnemonic or wordlist violates the BIP39 rules."""
+
+
