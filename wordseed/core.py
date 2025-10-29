@@ -99,3 +99,14 @@ def keccak256(data: bytes) -> bytes:
     return bytes(digest[:32])
 
 
+def load_wordlist(path: str) -> List[str]:
+    """Load a BIP39 wordlist from ``path`` and validate its shape."""
+    with open(path, "r", encoding="utf-8") as handle:
+        words = [line.strip() for line in handle if line.strip()]
+    if len(words) != 2048:
+        raise MnemonicError("wordlist must contain exactly 2048 words")
+    if len(set(words)) != 2048:
+        raise MnemonicError("wordlist contains duplicate entries")
+    return words
+
+
