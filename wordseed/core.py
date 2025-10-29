@@ -135,3 +135,9 @@ def entropy_to_mnemonic(entropy: bytes, wordlist: Sequence[str]) -> str:
     return " ".join(words)
 
 
+def mnemonic_to_entropy(mnemonic: str, wordlist: Sequence[str]) -> bytes:
+    """Decode a mnemonic back to entropy, verifying the checksum."""
+    words = _normalize(mnemonic).split()
+    if len(words) not in WORD_COUNTS:
+        raise MnemonicError("mnemonic must contain 12, 15, 18, 21 or 24 words")
+    lookup: Dict[str, int] = {word: i for i, word in enumerate(wordlist)}
