@@ -114,3 +114,7 @@ class MnemonicError(ValueError):
     """Raised when a mnemonic or wordlist violates the BIP39 rules."""
 
 
+def _normalize(mnemonic: str) -> str:
+    return unicodedata.normalize("NFKD", " ".join(mnemonic.split())).lower()
+
+
