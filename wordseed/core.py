@@ -118,3 +118,10 @@ def _normalize(mnemonic: str) -> str:
     return unicodedata.normalize("NFKD", " ".join(mnemonic.split())).lower()
 
 
+def entropy_to_mnemonic(entropy: bytes, wordlist: Sequence[str]) -> str:
+    """Encode raw entropy as a BIP39 mnemonic using ``wordlist``."""
+    if len(wordlist) != 2048:
+        raise MnemonicError("wordlist must contain exactly 2048 words")
+    bits = len(entropy) * 8
+    if bits not in ENTROPY_BITS.values():
+        raise MnemonicError("entropy must be 128, 160, 192, 224 or 256 bits")
