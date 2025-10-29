@@ -141,3 +141,9 @@ def mnemonic_to_entropy(mnemonic: str, wordlist: Sequence[str]) -> bytes:
     if len(words) not in WORD_COUNTS:
         raise MnemonicError("mnemonic must contain 12, 15, 18, 21 or 24 words")
     lookup: Dict[str, int] = {word: i for i, word in enumerate(wordlist)}
+    value = 0
+    for word in words:
+        if word not in lookup:
+            raise MnemonicError("word not present in the wordlist: %s" % word)
+        value = (value << 11) | lookup[word]
+    entropy_bits = ENTROPY_BITS[len(words)]
