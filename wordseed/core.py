@@ -125,3 +125,13 @@ def entropy_to_mnemonic(entropy: bytes, wordlist: Sequence[str]) -> str:
     bits = len(entropy) * 8
     if bits not in ENTROPY_BITS.values():
         raise MnemonicError("entropy must be 128, 160, 192, 224 or 256 bits")
+    checksum_len = bits // 32
+    checksum = hashlib.sha256(entropy).digest()[0] >> (8 - checksum_len)
+    value = int.from_bytes(entropy, "big") << checksum_len | checksum
+    total_words = (bits + checksum_len) // 11
+    words = []
+    for index in range(total_words - 1, -1, -1):
+        words.append(wordlist[(value >> (index * 11)) & 0x7FF])
+    return " ".join(words)
+
+
