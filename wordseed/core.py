@@ -173,3 +173,12 @@ def validate_mnemonic(mnemonic: str, wordlist: Sequence[str]) -> List[str]:
         problems.append("expected 12, 15, 18, 21 or 24 words, got %d" % len(words))
         return problems
     lookup = {word: i for i, word in enumerate(wordlist)}
+    unknown = [word for word in words if word not in lookup]
+    if unknown:
+        problems.append("unknown words: %s" % ", ".join(unknown))
+        return problems
+    if not checksum_valid(mnemonic, wordlist):
+        problems.append("checksum mismatch")
+    return problems
+
+
