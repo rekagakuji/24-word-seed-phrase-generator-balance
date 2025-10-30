@@ -156,3 +156,12 @@ def mnemonic_to_entropy(mnemonic: str, wordlist: Sequence[str]) -> bytes:
     return entropy
 
 
+def checksum_valid(mnemonic: str, wordlist: Sequence[str]) -> bool:
+    """Return True when the mnemonic decodes and its checksum matches."""
+    try:
+        mnemonic_to_entropy(mnemonic, wordlist)
+    except MnemonicError:
+        return False
+    return True
+
+
