@@ -189,3 +189,17 @@ def mnemonic_to_seed(mnemonic: str, passphrase: str = "") -> bytes:
     return hashlib.pbkdf2_hmac("sha512", normalized.encode("utf-8"), salt.encode("utf-8"), 2048, 64)
 
 
+def _b58encode(payload: bytes) -> str:
+    number = int.from_bytes(payload, "big")
+    encoded = ""
+    while number > 0:
+        number, remainder = divmod(number, 58)
+        encoded = _B58_ALPHABET[remainder] + encoded
+    for byte in payload:
+        if byte == 0:
+            encoded = _B58_ALPHABET[0] + encoded
+        else:
+            break
+    return encoded or _B58_ALPHABET[0]
+
+
