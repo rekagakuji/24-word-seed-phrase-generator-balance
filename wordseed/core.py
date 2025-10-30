@@ -147,3 +147,12 @@ def mnemonic_to_entropy(mnemonic: str, wordlist: Sequence[str]) -> bytes:
             raise MnemonicError("word not present in the wordlist: %s" % word)
         value = (value << 11) | lookup[word]
     entropy_bits = ENTROPY_BITS[len(words)]
+    checksum_len = len(words) * 11 - entropy_bits
+    checksum = value & ((1 << checksum_len) - 1)
+    entropy = (value >> checksum_len).to_bytes(entropy_bits // 8, "big")
+    expected = hashlib.sha256(entropy).digest()[0] >> (8 - checksum_len)
+    if checksum != expected:
+        raise MnemonicError("checksum mismatch for mnemonic")
+    return entropy
+
+
