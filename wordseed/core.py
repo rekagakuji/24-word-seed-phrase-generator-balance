@@ -182,3 +182,10 @@ def validate_mnemonic(mnemonic: str, wordlist: Sequence[str]) -> List[str]:
     return problems
 
 
+def mnemonic_to_seed(mnemonic: str, passphrase: str = "") -> bytes:
+    """Derive the 64 byte BIP39 seed using PBKDF2-HMAC-SHA512."""
+    normalized = _normalize(mnemonic)
+    salt = "mnemonic" + unicodedata.normalize("NFKD", passphrase)
+    return hashlib.pbkdf2_hmac("sha512", normalized.encode("utf-8"), salt.encode("utf-8"), 2048, 64)
+
+
