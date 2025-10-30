@@ -165,3 +165,11 @@ def checksum_valid(mnemonic: str, wordlist: Sequence[str]) -> bool:
     return True
 
 
+def validate_mnemonic(mnemonic: str, wordlist: Sequence[str]) -> List[str]:
+    """Return a list of human readable problems, empty when valid."""
+    problems: List[str] = []
+    words = _normalize(mnemonic).split()
+    if len(words) not in WORD_COUNTS:
+        problems.append("expected 12, 15, 18, 21 or 24 words, got %d" % len(words))
+        return problems
+    lookup = {word: i for i, word in enumerate(wordlist)}
