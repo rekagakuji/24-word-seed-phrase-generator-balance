@@ -203,3 +203,10 @@ def _b58encode(payload: bytes) -> str:
     return encoded or _B58_ALPHABET[0]
 
 
+def _btc_address(public_key: bytes) -> str:
+    digest = hashlib.new("ripemd160", hashlib.sha256(public_key).digest()).digest()
+    payload = bytes([_BTC_VERSION]) + digest
+    checksum = hashlib.sha256(hashlib.sha256(payload).digest()).digest()[:4]
+    return _b58encode(payload + checksum)
+
+
