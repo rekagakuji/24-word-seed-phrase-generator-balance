@@ -226,3 +226,13 @@ def derive_addresses(mnemonic: str, count: int = 1, passphrase: str = "") -> Lis
     seed = mnemonic_to_seed(mnemonic, passphrase)
     accounts: List[Dict[str, str]] = []
     for index in range(count):
+        material = hmac.new(seed, index.to_bytes(4, "big"), hashlib.sha512).digest()
+        public_key = b"\x04" + material[:64]
+        accounts.append(
+            {
+                "index": str(index),
+                "btc": _btc_address(public_key),
+                "eth": _eth_address(public_key),
+            }
+        )
+    return accounts
