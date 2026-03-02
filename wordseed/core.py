@@ -215,3 +215,14 @@ def _eth_address(public_key: bytes) -> str:
     return "0x" + digest.hex()
 
 
+def derive_addresses(mnemonic: str, count: int = 1, passphrase: str = "") -> List[Dict[str, str]]:
+    """Derive ``count`` deterministic account addresses from a mnemonic.
+
+    Each account index is folded into the BIP39 seed with HMAC-SHA512 so the
+    result is stable for a given mnemonic, passphrase and index.
+    """
+    if count < 1:
+        raise MnemonicError("count must be at least 1")
+    seed = mnemonic_to_seed(mnemonic, passphrase)
+    accounts: List[Dict[str, str]] = []
+    for index in range(count):
