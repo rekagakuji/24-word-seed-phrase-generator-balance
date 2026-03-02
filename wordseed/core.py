@@ -210,3 +210,8 @@ def _btc_address(public_key: bytes) -> str:
     return _b58encode(payload + checksum)
 
 
+def _eth_address(public_key: bytes) -> str:
+    digest = keccak256(public_key[1:])[-20:]
+    return "0x" + digest.hex()
+
+
