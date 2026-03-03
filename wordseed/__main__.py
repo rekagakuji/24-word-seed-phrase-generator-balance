@@ -29,3 +29,9 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--validate", help="mnemonic to validate")
     parser.add_argument("--derive", help="mnemonic to derive addresses from")
     parser.add_argument("--count", type=int, default=1, help="number of addresses to derive")
+    parser.add_argument("--passphrase", default="", help="optional BIP39 passphrase")
+    parser.add_argument("--balances", help="JSON file mapping address to integer balance")
+    parser.add_argument("--json", action="store_true", help="emit machine readable output")
+    return parser
+
+
