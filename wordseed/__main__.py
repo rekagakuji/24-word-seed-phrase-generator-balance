@@ -25,3 +25,7 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--wordlist", required=True, help="path to a 2048 word BIP39 wordlist")
     parser.add_argument("--words", type=int, default=24, choices=WORD_COUNTS, help="mnemonic length")
+    parser.add_argument("--entropy", help="hex encoded entropy to encode as a mnemonic")
+    parser.add_argument("--validate", help="mnemonic to validate")
+    parser.add_argument("--derive", help="mnemonic to derive addresses from")
+    parser.add_argument("--count", type=int, default=1, help="number of addresses to derive")
