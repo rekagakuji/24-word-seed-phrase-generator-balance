@@ -35,3 +35,18 @@ def _build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _load_balances(path: Optional[str]) -> Dict[str, int]:
+    if not path:
+        return {}
+    with open(path, "r", encoding="utf-8") as handle:
+        raw = json.load(handle)
+    if not isinstance(raw, dict):
+        raise MnemonicError("balances file must contain a JSON object")
+    balances: Dict[str, int] = {}
+    for key, value in raw.items():
+        if not isinstance(key, str) or not isinstance(value, int):
+            raise MnemonicError("balances must map address strings to integers")
+        balances[key] = value
+    return balances
+
+
