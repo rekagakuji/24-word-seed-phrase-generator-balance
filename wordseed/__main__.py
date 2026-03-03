@@ -50,3 +50,13 @@ def _load_balances(path: Optional[str]) -> Dict[str, int]:
     return balances
 
 
+def _attach_balances(accounts: List[Dict[str, str]], balances: Dict[str, int]) -> List[Dict[str, str]]:
+    enriched: List[Dict[str, str]] = []
+    for account in accounts:
+        entry = dict(account)
+        entry["btc_balance"] = str(balances.get(account["btc"], 0))
+        entry["eth_balance"] = str(balances.get(account["eth"], 0))
+        enriched.append(entry)
+    return enriched
+
+
