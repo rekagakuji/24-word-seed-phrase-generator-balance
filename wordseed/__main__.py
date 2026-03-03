@@ -18,3 +18,10 @@ from .core import (
 )
 
 
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="word-seed-phrase",
+        description="Generate BIP39 mnemonics, validate checksums and derive addresses.",
+    )
+    parser.add_argument("--wordlist", required=True, help="path to a 2048 word BIP39 wordlist")
+    parser.add_argument("--words", type=int, default=24, choices=WORD_COUNTS, help="mnemonic length")
