@@ -60,3 +60,16 @@ def _attach_balances(accounts: List[Dict[str, str]], balances: Dict[str, int]) -
     return enriched
 
 
+def _emit(payload: Dict[str, object], as_json: bool) -> None:
+    if as_json:
+        print(json.dumps(payload, indent=2, sort_keys=True))
+        return
+    for key, value in payload.items():
+        if isinstance(value, list):
+            print("%s:" % key)
+            for item in value:
+                print("  %s" % json.dumps(item, sort_keys=True))
+        else:
+            print("%s: %s" % (key, value))
+
+
