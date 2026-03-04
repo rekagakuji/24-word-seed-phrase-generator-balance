@@ -83,3 +83,15 @@ def run(args: argparse.Namespace) -> int:
         problems = validate_mnemonic(args.validate, wordlist)
         payload["valid"] = not problems
         payload["problems"] = problems
+    if args.derive:
+        if not checksum_valid(args.derive, wordlist):
+            raise MnemonicError("cannot derive addresses from an invalid mnemonic")
+        accounts = derive_addresses(args.derive, count=args.count, passphrase=args.passphrase)
+        payload["accounts"] = _attach_balances(accounts, _load_balances(args.balances))
+    if not payload:
+        payload["word_count"] = args.words
+        payload["hint"] = "pass --entropy, --validate or --derive to run an operation"
+    _emit(payload, args.json)
+    return 0
+
+
