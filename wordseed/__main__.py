@@ -73,3 +73,13 @@ def _emit(payload: Dict[str, object], as_json: bool) -> None:
             print("%s: %s" % (key, value))
 
 
+def run(args: argparse.Namespace) -> int:
+    wordlist = load_wordlist(args.wordlist)
+    payload: Dict[str, object] = {}
+    if args.entropy:
+        entropy = bytes.fromhex(args.entropy)
+        payload["mnemonic"] = entropy_to_mnemonic(entropy, wordlist)
+    if args.validate:
+        problems = validate_mnemonic(args.validate, wordlist)
+        payload["valid"] = not problems
+        payload["problems"] = problems
