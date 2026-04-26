@@ -95,3 +95,13 @@ def run(args: argparse.Namespace) -> int:
     return 0
 
 
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    parser = _build_parser()
+    args = parser.parse_args(argv)
+    try:
+        return run(args)
+    except (MnemonicError, OSError, ValueError) as error:
+        print("error: %s" % error, file=sys.stderr)
+        return 2
+
+
