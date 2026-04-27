@@ -24,3 +24,14 @@ def _sample_wordlist() -> list:
 
 
 class WordlistTests(unittest.TestCase):
+    def test_load_wordlist_rejects_incomplete_file(self) -> None:
+        handle, path = tempfile.mkstemp(suffix=".txt")
+        os.close(handle)
+        try:
+            with open(path, "w", encoding="utf-8") as stream:
+                stream.write("alpha\nbeta\ngamma\n")
+            with self.assertRaises(MnemonicError):
+                load_wordlist(path)
+        finally:
+            os.unlink(path)
+
