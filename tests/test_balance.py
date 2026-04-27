@@ -18,3 +18,8 @@ from wordseed.core import (
 )
 
 
+def _sample_wordlist() -> list:
+    """Build a deterministic 2048 word wordlist for tests without a fixture file."""
+    return ["word%04d" % index for index in range(2048)]
+
+
