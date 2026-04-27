@@ -35,3 +35,16 @@ class WordlistTests(unittest.TestCase):
         finally:
             os.unlink(path)
 
+    def test_load_wordlist_accepts_full_list(self) -> None:
+        handle, path = tempfile.mkstemp(suffix=".txt")
+        os.close(handle)
+        try:
+            with open(path, "w", encoding="utf-8") as stream:
+                stream.write("\n".join(_sample_wordlist()))
+            words = load_wordlist(path)
+            self.assertEqual(len(words), 2048)
+            self.assertEqual(words[0], "word0000")
+        finally:
+            os.unlink(path)
+
+
