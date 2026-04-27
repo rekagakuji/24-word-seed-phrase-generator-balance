@@ -23,3 +23,4 @@ def _sample_wordlist() -> list:
     return ["word%04d" % index for index in range(2048)]
 
 
+class WordlistTests(unittest.TestCase):
