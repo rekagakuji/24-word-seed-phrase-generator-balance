@@ -48,3 +48,4 @@ class WordlistTests(unittest.TestCase):
             os.unlink(path)
 
 
+class MnemonicTests(unittest.TestCase):
