@@ -49,3 +49,6 @@ class WordlistTests(unittest.TestCase):
 
 
 class MnemonicTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.wordlist = _sample_wordlist()
+
