@@ -52,3 +52,11 @@ class MnemonicTests(unittest.TestCase):
     def setUp(self) -> None:
         self.wordlist = _sample_wordlist()
 
+    def test_round_trip_24_words(self) -> None:
+        entropy = hashlib.sha256(b"twenty four word seed").digest()
+        mnemonic = entropy_to_mnemonic(entropy, self.wordlist)
+        self.assertEqual(len(mnemonic.split()), 24)
+        self.assertEqual(mnemonic_to_entropy(mnemonic, self.wordlist), entropy)
+        self.assertTrue(checksum_valid(mnemonic, self.wordlist))
+        self.assertEqual(validate_mnemonic(mnemonic, self.wordlist), [])
+
