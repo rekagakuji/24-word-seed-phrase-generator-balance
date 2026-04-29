@@ -75,3 +75,8 @@ class MnemonicTests(unittest.TestCase):
         self.assertFalse(checksum_valid(broken, self.wordlist))
         self.assertIn("checksum mismatch", validate_mnemonic(broken, self.wordlist))
 
+    def test_unknown_word_is_reported(self) -> None:
+        mnemonic = " ".join(["word0000"] * 11 + ["notaword"])
+        problems = validate_mnemonic(mnemonic, self.wordlist)
+        self.assertTrue(any("unknown words" in problem for problem in problems))
+
