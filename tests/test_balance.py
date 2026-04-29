@@ -66,3 +66,12 @@ class MnemonicTests(unittest.TestCase):
         self.assertEqual(len(mnemonic.split()), 12)
         self.assertEqual(mnemonic_to_entropy(mnemonic, self.wordlist), entropy)
 
+    def test_checksum_mismatch_is_reported(self) -> None:
+        entropy = hashlib.sha256(b"checksum case").digest()
+        mnemonic = entropy_to_mnemonic(entropy, self.wordlist)
+        words = mnemonic.split()
+        words[-1] = self.wordlist[(self.wordlist.index(words[-1]) + 1) % 2048]
+        broken = " ".join(words)
+        self.assertFalse(checksum_valid(broken, self.wordlist))
+        self.assertIn("checksum mismatch", validate_mnemonic(broken, self.wordlist))
+
