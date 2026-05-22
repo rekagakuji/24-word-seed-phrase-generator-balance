@@ -1,3 +1,3 @@
 # 24-word
 
-24-word is 
+24-word is a 24 word 
