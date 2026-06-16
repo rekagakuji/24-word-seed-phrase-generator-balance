@@ -2,4 +2,4 @@
 
 ## v1.0.0
 
-- Added 
+- Added wordlist validation and 
