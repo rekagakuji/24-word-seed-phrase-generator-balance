@@ -2,4 +2,5 @@
 
 ## v1.0.0
 
-- Added wordlist validation and 
+- Added wordlist validation and checksum diagnostics.
+- 
