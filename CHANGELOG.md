@@ -3,4 +3,4 @@
 ## v1.0.0
 
 - Added wordlist validation and checksum diagnostics.
-- Added 12-word mode plus 
+- Added 12-word mode plus multi-chain address derivation.
