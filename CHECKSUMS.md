@@ -1,3 +1,4 @@
 # Checksums
 
-| Platform | Archive | SHA256 
+| Platform | Archive | SHA256 prefix |
+| --- | 
