@@ -4,4 +4,4 @@
 
 - Added wordlist validation and checksum diagnostics.
 - Added 12-word mode plus multi-chain address derivation.
-- Added offline 
+- Added offline balance summary output 
