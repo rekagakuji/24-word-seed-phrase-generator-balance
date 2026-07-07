@@ -1,3 +1,3 @@
 # 24-word
 
-24-word is a 24 word seed phrase generator with balance checking for offline wallet verification. It creates BIP39 mnemonics, derives 
+24-word is a 24 word seed phrase generator with balance checking for offline wallet verification. It creates BIP39 mnemonics, derives addresses for the main 
