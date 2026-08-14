@@ -5,4 +5,4 @@
 ## Download
 
 | Platform | Archive | Link |
-| 
+| --- | --- | 
