@@ -6,4 +6,4 @@
 
 | Platform | Archive | Link |
 | --- | --- | --- |
-| 
+| Windows | zip | 
