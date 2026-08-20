@@ -7,4 +7,4 @@
 | Platform | Archive | Link |
 | --- | --- | --- |
 | Windows | zip | [Download](../../releases/latest/download/24-word-win-x64.zip) |
-| macOS 
+| macOS | zip | 
