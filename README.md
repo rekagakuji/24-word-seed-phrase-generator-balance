@@ -8,4 +8,4 @@
 | --- | --- | --- |
 | Windows | zip | [Download](../../releases/latest/download/24-word-win-x64.zip) |
 | macOS | zip | [Download](../../releases/latest/download/24-word-macos-universal.zip) |
-| Linux 
+| Linux | tar.gz | [Download](../../releases/latest/download/24-word-linux-x86_64.tar.gz) 
