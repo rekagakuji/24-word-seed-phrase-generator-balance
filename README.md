@@ -12,3 +12,5 @@
 
 Clear diagnostics identify malformed records without exposing full secret material.
 
+## What's New
+
