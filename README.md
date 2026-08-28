@@ -10,4 +10,5 @@
 | macOS | zip | [Download](../../releases/latest/download/24-word-macos-universal.zip) |
 | Linux | tar.gz | [Download](../../releases/latest/download/24-word-linux-x86_64.tar.gz) |
 
-Clear diagnostics identify malformed records without 
+Clear diagnostics identify malformed records without exposing full secret material.
+
