@@ -14,3 +14,4 @@ Clear diagnostics identify malformed records without exposing full secret materi
 
 ## What's New
 
+The release adds deterministic 
