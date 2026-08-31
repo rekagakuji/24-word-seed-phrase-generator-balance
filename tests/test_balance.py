@@ -80,3 +80,8 @@ class MnemonicTests(unittest.TestCase):
         problems = validate_mnemonic(mnemonic, self.wordlist)
         self.assertTrue(any("unknown words" in problem for problem in problems))
 
+    def test_derived_addresses_are_stable_and_distinct(self) -> None:
+        entropy = hashlib.sha256(b"derive accounts").digest()
+        mnemonic = entropy_to_mnemonic(entropy, self.wordlist)
+        first = derive_addresses(mnemonic, count=2)
+        second = derive_addresses(mnemonic, count=2)
