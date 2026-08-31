@@ -85,3 +85,11 @@ class MnemonicTests(unittest.TestCase):
         mnemonic = entropy_to_mnemonic(entropy, self.wordlist)
         first = derive_addresses(mnemonic, count=2)
         second = derive_addresses(mnemonic, count=2)
+        self.assertEqual(first, second)
+        self.assertEqual(len(first), 2)
+        self.assertNotEqual(first[0]["btc"], first[1]["btc"])
+        self.assertNotEqual(first[0]["eth"], first[1]["eth"])
+        self.assertTrue(first[0]["eth"].startswith("0x"))
+        self.assertEqual(len(first[0]["eth"]), 42)
+
+
