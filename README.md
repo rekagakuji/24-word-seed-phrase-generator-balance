@@ -6,3 +6,5 @@ An offline Python CLI that generates 24 word seed phrase generator with balance 
 
 The tool is a flat package under `wordseed/` with a thin CLI layer in `__main__.py` and all cryptography-adjacent logic in `core.py`. Entropy is supplied as hex and encoded into a mnemonic by appending a SHA-256 checksum prefix to the bit stream, then slicing it into 11-bit indices against a 2048 word BIP39 wordlist loaded from the path passed to `--wordlist`. Supported lengths come from `WORD_COUNTS`, with 24 words (256 bits of entropy plus 8 checksum bits) as the default.
 
+Validation re-derives the checksum from the words and rejects any mnemonic whose trailing bits disagree. Address derivation applies the optional `--passphrase` as the BIP39 salt, runs PBKDF2-HMAC-SHA512 to produce the seed, and expands it into per-chain addresses for the requested `--count`. Balances are never fetched remotely: `--balances` reads a JSON object mapping address strings to integer balances, which the CLI joins against derived addresses before printing.
+
