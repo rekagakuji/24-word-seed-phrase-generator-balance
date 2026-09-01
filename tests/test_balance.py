@@ -93,3 +93,5 @@ class MnemonicTests(unittest.TestCase):
         self.assertEqual(len(first[0]["eth"]), 42)
 
 
+if __name__ == "__main__":
+    unittest.main()
