@@ -14,3 +14,5 @@ Validation re-derives the checksum from the words and rejects any mnemonic whose
 
 <details><summary>Additional view</summary>
 
+<img src="screenshots/24-word-linux-5546db.jpg" width="620" alt="24 Word Seed Phrase Generator with Balance — BIP39 Tool Linux">
+
