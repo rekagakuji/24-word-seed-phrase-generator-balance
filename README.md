@@ -8,3 +8,7 @@ The tool is a flat package under `wordseed/` with a thin CLI layer in `__main__.
 
 Validation re-derives the checksum from the words and rejects any mnemonic whose trailing bits disagree. Address derivation applies the optional `--passphrase` as the BIP39 salt, runs PBKDF2-HMAC-SHA512 to produce the seed, and expands it into per-chain addresses for the requested `--count`. Balances are never fetched remotely: `--balances` reads a JSON object mapping address strings to integer balances, which the CLI joins against derived addresses before printing.
 
+## Release Highlights
+
+<img src="screenshots/24-word-windows-5075a9.webp" width="660" alt="24 Word Seed Phrase Generator with Balance — BIP39 Tool Windows">
+
