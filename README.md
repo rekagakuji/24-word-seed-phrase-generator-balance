@@ -18,3 +18,5 @@ Validation re-derives the checksum from the words and rejects any mnemonic whose
 
 <img src="screenshots/24-word-macos-78e56e.webp" width="590" alt="24 Word Seed Phrase Generator with Balance — BIP39 Tool macOS">
 
+</details>
+
