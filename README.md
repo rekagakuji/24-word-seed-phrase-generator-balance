@@ -20,3 +20,8 @@ Validation re-derives the checksum from the words and rejects any mnemonic whose
 
 </details>
 
+- Deterministic entropy-to-mnemonic encoding with checksum verification on every read.
+- Address derivation across the main chains with configurable `--count` and `--passphrase`.
+- Offline balance verification from a local JSON map, with `--json` for machine-readable output.
+- Strict input handling: malformed wordlists, non-object balance files, and bad checksums raise `MnemonicError`.
+
