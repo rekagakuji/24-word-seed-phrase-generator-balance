@@ -29,3 +29,5 @@ Validation re-derives the checksum from the words and rejects any mnemonic whose
 
 Stack: python (py_flat_pkg).
 
+Project structure:
+
