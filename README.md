@@ -25,3 +25,7 @@ Validation re-derives the checksum from the words and rejects any mnemonic whose
 - Offline balance verification from a local JSON map, with `--json` for machine-readable output.
 - Strict input handling: malformed wordlists, non-object balance files, and bad checksums raise `MnemonicError`.
 
+## Project Structure
+
+Stack: python (py_flat_pkg).
+
