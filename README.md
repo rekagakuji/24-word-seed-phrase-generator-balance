@@ -50,3 +50,7 @@ python3 -m unittest discover -s tests -v
 
 Typical invocation:
 
+```sh
+word-seed-phrase --wordlist english.txt --words 24 --derive "<mnemonic>" --count 5 --balances balances.json --json
+```
+
