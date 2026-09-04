@@ -41,3 +41,5 @@ wordseed/__main__.py
 wordseed/core.py
 ```
 
+Local build and test commands:
+
