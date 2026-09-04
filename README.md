@@ -31,3 +31,13 @@ Stack: python (py_flat_pkg).
 
 Project structure:
 
+```text
+.gitignore
+pyproject.toml
+tests/__init__.py
+tests/test_balance.py
+wordseed/__init__.py
+wordseed/__main__.py
+wordseed/core.py
+```
+
