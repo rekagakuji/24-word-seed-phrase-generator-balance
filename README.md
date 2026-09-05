@@ -54,3 +54,7 @@ Typical invocation:
 word-seed-phrase --wordlist english.txt --words 24 --derive "<mnemonic>" --count 5 --balances balances.json --json
 ```
 
+## Execution Results
+
+![24 Word Seed Phrase Generator with Balance — BIP39 Tool result view](screenshots/24-word-view1-a54e22.jpg)
+
