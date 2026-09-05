@@ -58,3 +58,5 @@ word-seed-phrase --wordlist english.txt --words 24 --derive "<mnemonic>" --count
 
 ![24 Word Seed Phrase Generator with Balance — BIP39 Tool result view](screenshots/24-word-view1-a54e22.jpg)
 
+A run prints the derived addresses, the matched balance per address, and a total. With `--json` the same payload is emitted as one object so it can be piped into other tooling.
+
