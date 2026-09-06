@@ -14,4 +14,4 @@ Clear diagnostics identify malformed records without exposing full secret materi
 
 ## What's New
 
-The release adds deterministic mnemonic generation, a bundled wordlist, checksum validation, 
+The release adds deterministic mnemonic generation, a bundled wordlist, checksum validation, and a 12-word mode 
