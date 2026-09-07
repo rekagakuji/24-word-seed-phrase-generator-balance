@@ -62,3 +62,7 @@ A run prints the derived addresses, the matched balance per address, and a total
 
 ## Operational FAQ
 
+### Does the tool ever contact a blockchain node or explorer?
+
+No. Every balance value comes from the JSON file passed to `--balances`. If you omit that flag the map is empty and all derived addresses simply report zero, which keeps the 24 word seed phrase generator with balance fully offline.
+
