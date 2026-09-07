@@ -60,3 +60,5 @@ word-seed-phrase --wordlist english.txt --words 24 --derive "<mnemonic>" --count
 
 A run prints the derived addresses, the matched balance per address, and a total. With `--json` the same payload is emitted as one object so it can be piped into other tooling.
 
+## Operational FAQ
+
