@@ -14,4 +14,6 @@ Clear diagnostics identify malformed records without exposing full secret materi
 
 ## What's New
 
-The release adds deterministic mnemonic generation, a bundled wordlist, checksum validation, and a 12-word mode alongside the standard 24-word 
+The release adds deterministic mnemonic generation, a bundled wordlist, checksum validation, and a 12-word mode alongside the standard 24-word workflow.
+
+<img src="screenshots/24-word-windows-5075a9.webp" 
