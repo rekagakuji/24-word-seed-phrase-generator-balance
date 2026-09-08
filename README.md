@@ -66,3 +66,7 @@ A run prints the derived addresses, the matched balance per address, and a total
 
 No. Every balance value comes from the JSON file passed to `--balances`. If you omit that flag the map is empty and all derived addresses simply report zero, which keeps the 24 word seed phrase generator with balance fully offline.
 
+### Where do I get the 2048 word BIP39 wordlist?
+
+The `--wordlist` flag is required and expects a plain text file with one word per line. Supply any standard BIP39 English list; the loader rejects files whose word count does not match the expected 2048 entries.
+
