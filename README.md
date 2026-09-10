@@ -70,3 +70,7 @@ No. Every balance value comes from the JSON file passed to `--balances`. If you 
 
 The `--wordlist` flag is required and expects a plain text file with one word per line. Supply any standard BIP39 English list; the loader rejects files whose word count does not match the expected 2048 entries.
 
+### How is the passphrase handled?
+
+`--passphrase` defaults to an empty string and is used only as the BIP39 salt during PBKDF2-HMAC-SHA512 seed derivation. It is never written to disk, logged, or included in the JSON output.
+
