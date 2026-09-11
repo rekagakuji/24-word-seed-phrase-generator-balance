@@ -78,3 +78,9 @@ The `--wordlist` flag is required and expects a plain text file with one word pe
 
 Yes. Pass the phrase to `--validate` and the CLI re-computes the checksum bits, exiting with an error message when they do not match. Combine it with `--derive` in a single call if you want both steps.
 
+## Release History
+
+- **v1.6.2** — Offline balance join against derived addresses, `--json` output, stricter `MnemonicError` paths for bad wordlists and balance files.
+- **v1.5.0** — Added `--passphrase` support and configurable `--count` for multi-address derivation.
+- **v1.4.0** — Introduced `--validate` checksum verification and hex `--entropy` encoding.
+
