@@ -74,3 +74,7 @@ The `--wordlist` flag is required and expects a plain text file with one word pe
 
 `--passphrase` defaults to an empty string and is used only as the BIP39 salt during PBKDF2-HMAC-SHA512 seed derivation. It is never written to disk, logged, or included in the JSON output.
 
+### Can I validate a mnemonic without deriving addresses?
+
+Yes. Pass the phrase to `--validate` and the CLI re-computes the checksum bits, exiting with an error message when they do not match. Combine it with `--derive` in a single call if you want both steps.
+
