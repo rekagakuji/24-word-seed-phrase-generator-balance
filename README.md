@@ -18,4 +18,6 @@ The release adds deterministic mnemonic generation, a bundled wordlist, checksum
 
 <img src="screenshots/24-word-windows-5075a9.webp" width="660" alt="24-word Windows">
 
-<details><summary>Additional 
+<details><summary>Additional view</summary>
+
+<img src="screenshots/24-word-linux-5546db.jpg" width="620" 
