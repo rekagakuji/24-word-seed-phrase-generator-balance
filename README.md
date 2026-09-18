@@ -22,4 +22,5 @@ The release adds deterministic mnemonic generation, a bundled wordlist, checksum
 
 <img src="screenshots/24-word-linux-5546db.jpg" width="620" alt="24-word Linux">
 
-<img 
+<img src="screenshots/24-word-macos-78e56e.webp" width="590" alt="24-word macOS">
+
