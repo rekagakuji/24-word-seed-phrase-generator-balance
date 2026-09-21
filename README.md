@@ -24,3 +24,6 @@ The release adds deterministic mnemonic generation, a bundled wordlist, checksum
 
 <img src="screenshots/24-word-macos-78e56e.webp" width="590" alt="24-word macOS">
 
+</details>
+
+Keep candidate lists 
