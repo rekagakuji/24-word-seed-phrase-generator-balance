@@ -26,4 +26,4 @@ The release adds deterministic mnemonic generation, a bundled wordlist, checksum
 
 </details>
 
-Keep candidate lists 
+Keep candidate lists and output reports 
