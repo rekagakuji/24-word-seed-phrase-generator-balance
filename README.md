@@ -30,4 +30,4 @@ Keep candidate lists and output reports together for repeatable local checks.
 
 ## Output
 
-Generate 
+Generate a mnemonic, validate its 
