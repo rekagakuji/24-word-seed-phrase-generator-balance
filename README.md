@@ -30,4 +30,4 @@ Keep candidate lists and output reports together for repeatable local checks.
 
 ## Output
 
-Generate a mnemonic, validate its 
+Generate a mnemonic, validate its checksum against the 
