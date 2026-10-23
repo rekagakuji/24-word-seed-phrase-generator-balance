@@ -30,4 +30,4 @@ Keep candidate lists and output reports together for repeatable local checks.
 
 ## Output
 
-Generate a mnemonic, validate its checksum against the built-in wordlist, and derive addresses for the supported 
+Generate a mnemonic, validate its checksum against the built-in wordlist, and derive addresses for the supported chains in one 
