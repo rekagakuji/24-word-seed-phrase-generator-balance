@@ -32,4 +32,4 @@ Keep candidate lists and output reports together for repeatable local checks.
 
 Generate a mnemonic, validate its checksum against the built-in wordlist, and derive addresses for the supported chains in one local run.
 
-Results list the mnemonic, derived addresses, and observed balances in a compact report 
+Results list the mnemonic, derived addresses, and observed balances in a compact report that can be saved 
