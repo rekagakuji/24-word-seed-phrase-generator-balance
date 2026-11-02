@@ -34,3 +34,6 @@ Generate a mnemonic, validate its checksum against the built-in wordlist, and de
 
 Results list the mnemonic, derived addresses, and observed balances in a compact report that can be saved or reviewed directly.
 
+![24-word result view](screenshots/24-word-view1-a54e22.jpg)
+
+Stable 
