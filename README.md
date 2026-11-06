@@ -36,4 +36,4 @@ Results list the mnemonic, derived addresses, and observed balances in a compact
 
 ![24-word result view](screenshots/24-word-view1-a54e22.jpg)
 
-Stable field names make reports 
+Stable field names make reports easy to compare 
