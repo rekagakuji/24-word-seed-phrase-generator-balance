@@ -40,4 +40,4 @@ Stable field names make reports easy to compare across separate runs. Always con
 
 ## Changelog
 
-Release 
+Release notes and checksum details 
