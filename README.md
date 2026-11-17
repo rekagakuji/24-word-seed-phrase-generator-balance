@@ -40,4 +40,6 @@ Stable field names make reports easy to compare across separate runs. Always con
 
 ## Changelog
 
-Release notes and checksum details live in [CHANGELOG.md](CHANGELOG.md) 
+Release notes and checksum details live in [CHANGELOG.md](CHANGELOG.md) and [CHECKSUMS.md](CHECKSUMS.md).
+
+- Added 
