@@ -44,4 +44,4 @@ Release notes and checksum details live in [CHANGELOG.md](CHANGELOG.md) and [CHE
 
 - Added wordlist validation and checksum diagnostics.
 - Added 12-word mode plus multi-chain address derivation.
-- Added 
+- Added offline balance summary 
