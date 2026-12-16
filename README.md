@@ -49,3 +49,4 @@ Release notes and checksum details live in [CHANGELOG.md](CHANGELOG.md) and [CHE
 
 ## License
 
+Released under the 
