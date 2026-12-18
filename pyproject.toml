@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "24-word-seed-phrase-generator-balance"
+version = "1.0.0"
+description = "24 word seed phrase generator with balance checking: create BIP39 mnemonics of 24 words, derive addresses for the main chains and verify balances, with a wordlist, checksum validator and 12-word mode included."
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["bip39", "mnemonic", "seed-phrase", "balance"]
+dependencies = []
+
+[project.scripts]
+word-seed-phrase = "wordseed.__main__:main"
+
+[tool.setuptools]
+packages = ["wordseed"]
