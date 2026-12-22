@@ -84,3 +84,6 @@ Yes. Pass the phrase to `--validate` and the CLI re-computes the checksum bits, 
 - **v1.5.0** — Added `--passphrase` support and configurable `--count` for multi-address derivation.
 - **v1.4.0** — Introduced `--validate` checksum verification and hex `--entropy` encoding.
 
+## License
+
+Released under the MIT License. See [LICENSE](LICENSE) for the full text.
