@@ -2,6 +2,13 @@
 
 All notable changes to 24 Word Seed Phrase Generator with Balance — BIP39 Tool are documented here.
 
+## [1.6.2] - 2026-11-18
+
+### Changed
+- Tightened structured validation and exit codes in `pyproject.toml`.
+- Refined offline reporting and checksum verification in `wordseed/__init__.py`.
+- Updated regression assertions in `tests/__init__.py`.
+
 ## [0.2.0] - 2026-04-09
 
 ### Added
